@@ -20,6 +20,7 @@ export function Header({ isMenuOpen, onToggleMenu }: HeaderProps) {
         className="header__menu-button"
         aria-label={isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
         aria-expanded={isMenuOpen}
+        aria-controls="side-menu"
         onClick={onToggleMenu}
       >
         {isMenuOpen ? (
