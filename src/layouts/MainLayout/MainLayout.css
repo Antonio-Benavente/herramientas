@@ -1,0 +1,16 @@
+.layout__header {
+  display: flex;
+  align-items: center;
+  min-height: var(--header-height);
+  padding: 0.5rem 1rem;
+  background: var(--dark);
+  color: #fff;
+}
+
+.layout__brand {
+  font-size: 1.25rem;
+}
+
+.layout__main {
+  padding: 1rem;
+}
