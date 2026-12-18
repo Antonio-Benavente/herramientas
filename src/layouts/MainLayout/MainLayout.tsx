@@ -1,14 +1,17 @@
-import { Link, Outlet } from 'react-router-dom';
+import { useState } from 'react';
+import { Outlet } from 'react-router-dom';
+import { Header } from '@/layouts/components/Header';
 import './MainLayout.css';
 
 export function MainLayout() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   return (
     <div className="layout">
-      <header className="layout__header">
-        <Link to="/" className="layout__brand">
-          Herramientas
-        </Link>
-      </header>
+      <Header
+        isMenuOpen={isMenuOpen}
+        onToggleMenu={() => setIsMenuOpen((open) => !open)}
+      />
       <main className="layout__main">
         <Outlet />
       </main>
