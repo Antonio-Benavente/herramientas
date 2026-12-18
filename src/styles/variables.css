@@ -1,0 +1,36 @@
+:root {
+  /* Colores */
+  --bg: #e7efe9;
+  --surface: #e4ece6;
+  --surface-2: #dde5df;
+  --ink: #191919;
+  --ink-2: #383838;
+  --line: #4e4f4f;
+  --dark: #212121;
+  --lilac: #e7bffb;
+  --icon-dark: #d1cae5;
+  --green: #4fe559;
+  --mint: #b3e2c2;
+  --forest: #3e654b;
+  --field: #d9d9d9;
+  --weak: #ff0000;
+  --mid: #ffbf00;
+  --strong: #01ff19;
+
+  /* Tamaños de texto */
+  --text-h1: clamp(2rem, 1.4rem + 2.6vw, 3rem);
+  --text-lead: 1.125rem;
+  --text-panel: 1.5rem;
+  --text-card-title: 1.25rem;
+  --text-base: 1rem;
+  --text-small: 0.9375rem;
+
+  /* Fuentes (provisionales hasta confirmar las de Figma) */
+  --font-display: 'Arial Narrow', Impact, system-ui, sans-serif;
+  --font-body: system-ui, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+
+  /* Espaciado y bordes */
+  --radius: 0.75rem;
+  --header-height: 3.5rem;
+}
