@@ -1,0 +1,37 @@
+.tool-page {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.tool-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  font-size: var(--text-base);
+}
+
+.tool-page__intro {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.tool-page__title {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.tool-page__lead {
+  max-width: 46rem;
+  margin: 0.5rem auto 0;
+  color: var(--ink-2);
+  font-size: var(--text-lead);
+}
+
+.tool-page__soon {
+  text-align: center;
+  color: var(--ink-2);
+  font-size: var(--text-lead);
+}
