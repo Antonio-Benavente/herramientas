@@ -98,3 +98,25 @@
 .side-menu :focus-visible {
   outline-color: #fff;
 }
+
+.side-menu .empty-state__icon {
+  background: rgb(255 255 255 / 12%);
+}
+
+.side-menu .empty-state__title {
+  color: #fff;
+}
+
+.side-menu .empty-state__description {
+  color: #cfcfcf;
+}
+
+.side-menu .empty-state__actions button {
+  border-color: #8a8a8a;
+  background: transparent;
+  color: #fff;
+}
+
+.side-menu .empty-state__actions button:hover {
+  background: rgb(255 255 255 / 10%);
+}
