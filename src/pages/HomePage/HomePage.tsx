@@ -1,10 +1,12 @@
 import { Filter, Search } from 'lucide-react';
 import { ToolCard } from '@/components/common/ToolCard';
 import { categories } from '@/data/categories';
-import { tools } from '@/data/tools';
+import { useToolFilters } from '@/features/search';
 import './HomePage.css';
 
 export function HomePage() {
+  const { query, category, results, setQuery, setCategory } = useToolFilters();
+
   return (
     <section className="home">
       <header className="home__intro">
@@ -18,6 +20,8 @@ export function HomePage() {
         <Search aria-hidden="true" size={20} />
         <input
           type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
           placeholder="¿Qué necesitas hacer?"
           aria-label="Buscar herramienta"
         />
@@ -27,25 +31,35 @@ export function HomePage() {
         <Filter aria-hidden="true" size={20} />
         <button
           type="button"
-          className="home__chip home__chip--active"
-          aria-pressed="true"
+          className={category === null ? 'home__chip home__chip--active' : 'home__chip'}
+          aria-pressed={category === null}
+          onClick={() => setCategory(null)}
         >
           Todos
         </button>
-        {categories.map((category) => (
+        {categories.map((item) => (
           <button
-            key={category.id}
+            key={item.id}
             type="button"
-            className="home__chip"
-            aria-pressed="false"
+            className={
+              category === item.id ? 'home__chip home__chip--active' : 'home__chip'
+            }
+            aria-pressed={category === item.id}
+            onClick={() => setCategory(item.id)}
           >
-            {category.name}
+            {item.name}
           </button>
         ))}
       </div>
 
+      <p className="sr-only" role="status">
+        {results.length === 1
+          ? '1 herramienta encontrada'
+          : `${results.length} herramientas encontradas`}
+      </p>
+
       <ul className="home__grid">
-        {tools.map((tool) => (
+        {results.map((tool) => (
           <li key={tool.id}>
             <ToolCard tool={tool} />
           </li>
