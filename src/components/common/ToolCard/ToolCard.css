@@ -1,0 +1,41 @@
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.tool-card:hover {
+  background: var(--surface-2);
+}
+
+.tool-card__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-card-title);
+  line-height: 1.25;
+}
+
+.tool-card__title svg {
+  flex: none;
+}
+
+.tool-card__description {
+  color: var(--ink-2);
+  font-size: var(--text-small);
+}
+
+.tool-card__action {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  margin-top: auto;
+  font-size: var(--text-small);
+}
