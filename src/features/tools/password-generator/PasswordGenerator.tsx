@@ -29,6 +29,11 @@ export function PasswordGenerator() {
   const isCurrent = copiedText === password;
   const showCopied = status === 'copied' && isCurrent;
   const showError = status === 'error' && isCurrent;
+  const copyMessage = showCopied
+    ? 'Copiado'
+    : showError
+      ? 'No se pudo copiar. Selecciona la contraseña y cópiala a mano.'
+      : '';
 
   function handleLengthChange(value: string) {
     setLengthDraft(value);
@@ -77,12 +82,11 @@ export function PasswordGenerator() {
           </button>
         </div>
 
-        <p className="pg-copy-status" role="status">
-          {showCopied && 'Copiado al portapapeles'}
-          {showError && 'No se pudo copiar. Selecciona la contraseña y cópiala a mano.'}
-        </p>
-
-        <StrengthMeter level={strength.level} label={strength.label} />
+        <StrengthMeter
+          level={strength.level}
+          label={strength.label}
+          aside={copyMessage}
+        />
 
         <button type="button" className="pg-generate" onClick={regenerate}>
           <RefreshCw aria-hidden="true" size={20} />
@@ -130,11 +134,9 @@ export function PasswordGenerator() {
           ))}
         </div>
 
-        {lockedOption && (
-          <p id="pg-locked-hint" className="pg-hint">
-            Debe quedar al menos un tipo de carácter activo.
-          </p>
-        )}
+        <p id="pg-locked-hint" className="pg-hint">
+          Debe haber al menos un tipo de carácter activo.
+        </p>
       </section>
     </div>
   );

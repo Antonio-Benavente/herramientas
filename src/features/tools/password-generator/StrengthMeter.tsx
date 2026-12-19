@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { StrengthLevel } from './passwordStrength';
 
 const LEVEL_CLASS = { 1: 'weak', 2: 'medium', 3: 'strong' } as const;
@@ -5,9 +6,10 @@ const LEVEL_CLASS = { 1: 'weak', 2: 'medium', 3: 'strong' } as const;
 interface StrengthMeterProps {
   level: StrengthLevel;
   label: string;
+  aside?: ReactNode;
 }
 
-export function StrengthMeter({ level, label }: StrengthMeterProps) {
+export function StrengthMeter({ level, label, aside }: StrengthMeterProps) {
   return (
     <div className="strength">
       <div className="strength__bars" aria-hidden="true">
@@ -22,9 +24,14 @@ export function StrengthMeter({ level, label }: StrengthMeterProps) {
           />
         ))}
       </div>
-      <p className="strength__label" role="status">
-        Fortaleza: {label}
-      </p>
+      <div className="strength__row">
+        <p className="strength__label" role="status">
+          Fortaleza: {label}
+        </p>
+        <p className="strength__aside" role="status">
+          {aside}
+        </p>
+      </div>
     </div>
   );
 }
