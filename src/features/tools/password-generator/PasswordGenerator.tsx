@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Check, Copy, RefreshCw } from 'lucide-react';
+import { useCopyToClipboard } from '@/hooks/useCopyToClipboard';
 import { MAX_LENGTH, MIN_LENGTH } from './passwordOptions';
 import { StrengthMeter } from './StrengthMeter';
 import { usePasswordGenerator, type CharacterOption } from './usePasswordGenerator';
@@ -22,7 +23,12 @@ export function PasswordGenerator() {
     setLength,
     toggleCharacter,
   } = usePasswordGenerator();
+  const { status, copiedText, copy } = useCopyToClipboard();
   const [lengthDraft, setLengthDraft] = useState(String(options.length));
+
+  const isCurrent = copiedText === password;
+  const showCopied = status === 'copied' && isCurrent;
+  const showError = status === 'error' && isCurrent;
 
   function handleLengthChange(value: string) {
     setLengthDraft(value);
@@ -55,10 +61,26 @@ export function PasswordGenerator() {
 
         <div className="pg-password">
           <p className="pg-password__field">{password}</p>
-          <button type="button" className="pg-icon-button" aria-label="Copiar contraseña">
-            <Copy aria-hidden="true" size={22} />
+          <button
+            type="button"
+            className={
+              showCopied ? 'pg-icon-button pg-icon-button--done' : 'pg-icon-button'
+            }
+            aria-label="Copiar contraseña"
+            onClick={() => copy(password)}
+          >
+            {showCopied ? (
+              <Check aria-hidden="true" size={22} />
+            ) : (
+              <Copy aria-hidden="true" size={22} />
+            )}
           </button>
         </div>
+
+        <p className="pg-copy-status" role="status">
+          {showCopied && 'Copiado al portapapeles'}
+          {showError && 'No se pudo copiar. Selecciona la contraseña y cópiala a mano.'}
+        </p>
 
         <StrengthMeter level={strength.level} label={strength.label} />
 
