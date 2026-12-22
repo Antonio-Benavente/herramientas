@@ -16,6 +16,7 @@
   align-items: center;
   gap: 0.6rem;
   min-height: 2.75rem;
+  font-family: var(--font-heading);
   font-size: 1.25rem;
 }
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Copy, RefreshCw } from 'lucide-react';
+import { Check, Copy, Minus, Plus, RefreshCw } from 'lucide-react';
 import { useCopyToClipboard } from '@/hooks/useCopyToClipboard';
 import { MAX_LENGTH, MIN_LENGTH } from './passwordOptions';
 import { StrengthMeter } from './StrengthMeter';
@@ -12,6 +12,10 @@ const CHARACTER_LABELS: { key: CharacterOption; label: string }[] = [
   { key: 'numbers', label: 'Números' },
   { key: 'symbols', label: 'Especiales' },
 ];
+
+function clampLength(value: number): number {
+  return Math.min(Math.max(Math.round(value), MIN_LENGTH), MAX_LENGTH);
+}
 
 export function PasswordGenerator() {
   const {
@@ -35,6 +39,10 @@ export function PasswordGenerator() {
       ? 'No se pudo copiar. Selecciona la contraseña y cópiala a mano.'
       : '';
 
+  function applyLength(value: number) {
+    if (value !== options.length) setLength(value);
+  }
+
   function handleLengthChange(value: string) {
     setLengthDraft(value);
     const number = Number(value);
@@ -43,7 +51,7 @@ export function PasswordGenerator() {
       Number.isInteger(number) &&
       number >= MIN_LENGTH &&
       number <= MAX_LENGTH;
-    if (isValid && number !== options.length) setLength(number);
+    if (isValid) applyLength(number);
   }
 
   function handleLengthBlur() {
@@ -52,9 +60,15 @@ export function PasswordGenerator() {
       setLengthDraft(String(options.length));
       return;
     }
-    const clamped = Math.min(Math.max(Math.round(number), MIN_LENGTH), MAX_LENGTH);
+    const clamped = clampLength(number);
     setLengthDraft(String(clamped));
-    if (clamped !== options.length) setLength(clamped);
+    applyLength(clamped);
+  }
+
+  function stepLength(delta: number) {
+    const next = clampLength(options.length + delta);
+    setLengthDraft(String(next));
+    applyLength(next);
   }
 
   return (
@@ -101,17 +115,37 @@ export function PasswordGenerator() {
 
         <div className="pg-row">
           <label htmlFor="pg-length">Longitud:</label>
-          <input
-            id="pg-length"
-            className="pg-length"
-            type="number"
-            inputMode="numeric"
-            min={MIN_LENGTH}
-            max={MAX_LENGTH}
-            value={lengthDraft}
-            onChange={(event) => handleLengthChange(event.target.value)}
-            onBlur={handleLengthBlur}
-          />
+          <div className="pg-stepper">
+            <button
+              type="button"
+              className="pg-icon-button"
+              aria-label="Reducir longitud"
+              aria-disabled={options.length <= MIN_LENGTH}
+              onClick={() => stepLength(-1)}
+            >
+              <Minus aria-hidden="true" size={20} />
+            </button>
+            <input
+              id="pg-length"
+              className="pg-length"
+              type="number"
+              inputMode="numeric"
+              min={MIN_LENGTH}
+              max={MAX_LENGTH}
+              value={lengthDraft}
+              onChange={(event) => handleLengthChange(event.target.value)}
+              onBlur={handleLengthBlur}
+            />
+            <button
+              type="button"
+              className="pg-icon-button"
+              aria-label="Aumentar longitud"
+              aria-disabled={options.length >= MAX_LENGTH}
+              onClick={() => stepLength(1)}
+            >
+              <Plus aria-hidden="true" size={20} />
+            </button>
+          </div>
         </div>
 
         <p id="pg-characters-label" className="pg-label">

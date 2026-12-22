@@ -12,10 +12,11 @@
   --green: #4fe559;
   --mint: #b3e2c2;
   --forest: #3e654b;
-  --field: #d9d9d9;
+  --field: #ffffff;
   --weak: #ff0000;
   --mid: #ffbf00;
-  --strong: #01ff19;
+  --strong: #2e9e4f;
+  --border-off: #cfd8d2;
 
   /* Tamaños de texto */
   --text-h1: clamp(2rem, 1.4rem + 2.6vw, 3rem);
@@ -26,8 +27,9 @@
   --text-small: 0.9375rem;
 
   /* Fuentes (provisionales hasta confirmar las de Figma) */
-  --font-display: 'Arial Narrow', Impact, system-ui, sans-serif;
-  --font-body: system-ui, 'Segoe UI', sans-serif;
+  --font-display: 'Londrina Solid', system-ui, sans-serif;
+  --font-heading: 'Itim', system-ui, sans-serif;
+  --font-body: 'Inder', system-ui, sans-serif;
   --font-mono: ui-monospace, Menlo, Consolas, monospace;
 
   /* Espaciado y bordes */
