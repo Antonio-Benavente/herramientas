@@ -6,4 +6,7 @@ export const toolComponents: Record<string, LazyExoticComponent<ComponentType>> 
       default: module.PasswordGenerator,
     })),
   ),
+  'qr-generator': lazy(() =>
+    import('./qr-generator').then((module) => ({ default: module.QrGenerator })),
+  ),
 };
