@@ -1,14 +1,10 @@
-.tool-page {
-  max-width: 72rem;
-  margin: 0 auto;
-}
-
 .tool-page__back {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
   min-height: 2.75rem;
   font-size: var(--text-base);
+  margin-left: -0.35rem;
 }
 
 .tool-page__intro {
