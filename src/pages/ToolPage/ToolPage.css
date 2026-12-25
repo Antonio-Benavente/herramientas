@@ -31,3 +31,18 @@
   color: var(--ink-2);
   font-size: var(--text-lead);
 }
+
+@media (min-width: 56rem) and (max-height: 50rem) {
+  .tool-page__title {
+    font-size: 3rem;
+  }
+
+  .tool-page__lead {
+    margin-top: 0.25rem;
+    font-size: var(--text-base);
+  }
+
+  .tool-page__intro {
+    margin-bottom: 0.75rem;
+  }
+}

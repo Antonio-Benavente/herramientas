@@ -13,7 +13,7 @@ export const tools: Tool[] = [
   {
     id: 'qr-generator',
     name: 'Generador QR',
-    description: 'Crea códigos QR de textos, URL y contraseñas.',
+    description: 'Crea códigos QR de enlaces, redes Wi-Fi y textos.',
     category: 'codes',
     icon: 'qr',
     path: '/herramienta/qr-generator',
